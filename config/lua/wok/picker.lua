@@ -94,6 +94,9 @@ require("snacks").setup({
       },
     },
     sources = {
+      -- Dotfiles like .env are part of the project. Snacks still skips .git.
+      files = { hidden = true },
+      grep = { hidden = true },
       smart = {
         title = "Files",
         multi = { "buffers", { source = "recent", filter = { cwd = true } }, "files" },
@@ -114,6 +117,10 @@ require("snacks").setup({
         },
       },
       explorer = {
+        -- Ignored files show dimmed, so a gitignored .env is still visible.
+        hidden = true,
+        ignored = true,
+        exclude = { ".git", ".DS_Store" },
         -- Stays out of the way until you press / to filter.
         layout = { auto_hide = { "input" }, layout = { width = 32, min_width = 32 } },
         on_show = editor_background,

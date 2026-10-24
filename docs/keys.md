@@ -33,7 +33,7 @@
 | `Ctrl-t` | Open in a new tab |
 | `Tab` | Select several, then `Enter` to open them all |
 | `Ctrl-q` | Send results to the quickfix list |
-| `Alt-h` / `Alt-i` | Show hidden / ignored files |
+| `Alt-h` / `Alt-i` | Toggle hidden / ignored files |
 
 ## Editing
 
@@ -127,7 +127,7 @@ Opened with `Space e`.
 | `y` / `p` | Yank / paste files |
 | `o` | Open with the default app |
 | `/` | Filter |
-| `H` / `I` | Show hidden / ignored files |
+| `H` / `I` | Hide hidden / ignored files |
 | `]g` / `[g` | Next / previous changed file |
 | `]d` / `[d` | Next / previous file with problems |
 | `?` | All keys |
