@@ -17,6 +17,8 @@ vim.loader.enable()
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+vim.filetype.add({ extension = { blood = "blood" } })
+
 require("wok.options")
 vim.cmd.colorscheme("wok")
 require("wok.highlights")

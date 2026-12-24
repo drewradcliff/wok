@@ -7,6 +7,23 @@ local treesitter = require("nvim-treesitter")
 -- of nvim-treesitter's message per step. Its errors still show.
 require("nvim-treesitter.log").Logger.info = function() end
 
+-- Blood is newer than our pinned nvim-treesitter. Use its official generated
+-- parser and queries, pinned to the same revision as Blood's Zed extension.
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("wok.treesitter.parsers", { clear = true }),
+  pattern = "TSUpdate",
+  callback = function()
+    require("nvim-treesitter.parsers").blood = {
+      install_info = {
+        url = "https://github.com/anomalyco/tree-sitter-blood",
+        revision = "53868306130cb4039580b2d12bf9d57684f93ab8",
+        queries = "queries",
+      },
+      tier = 2,
+    }
+  end,
+})
+
 -- Unmaintained and unsupported parsers aren't installed automatically.
 local available = {}
 for _, tier in ipairs({ 1, 2 }) do

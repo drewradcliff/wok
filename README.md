@@ -33,7 +33,7 @@ See [all keys](docs/keys.md)
 
 ## Languages
 
-The first time you open a file in a language, its server and syntax highlighting download in the background.
+The first time you open a supported file, syntax highlighting and managed language servers download in the background.
 
 | Language | Support |
 | --- | --- |
@@ -42,6 +42,9 @@ The first time you open a file in a language, its server and syntax highlighting
 | Rust | Built in; requires Rust |
 | Go | Built in; requires Go |
 | Swift, C, C++ | Uses Xcode tools |
+| [Blood](https://blood-lang.org/) | Built-in highlighting; LSP requires Blood |
+
+Blood is experimental. Syntax highlighting and folding download on first open of a `.blood` file, like other languages. Install the [official Blood toolchain](https://github.com/anomalyco/blood#get-started) for diagnostics, hover, definitions, and symbols in Blood projects; wok uses `blood lsp` from your PATH or `~/.blood/bin/blood`. The current server does not provide completion, rename, references, or formatting.
 
 ## Your settings
 
