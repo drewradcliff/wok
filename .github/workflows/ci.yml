@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Neovim and ShellCheck
-        run: brew install neovim shellcheck
+      - name: Install Neovim, Tree-sitter CLI, and ShellCheck
+        run: brew install neovim tree-sitter-cli shellcheck
 
       - name: Lint bin/wok
         run: shellcheck bin/wok
@@ -42,6 +42,15 @@ jobs:
           cd "$RUNNER_TEMP/project"
           /bin/bash "$GITHUB_WORKSPACE/bin/wok" --headless index.ts \
             "+luafile $GITHUB_WORKSPACE/.github/lsp-attach.lua"
+
+      - name: Blood highlighting and folding work without a compiler
+        run: |
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/config" XDG_DATA_HOME="$RUNNER_TEMP/data"
+          export XDG_STATE_HOME="$RUNNER_TEMP/state" XDG_CACHE_HOME="$RUNNER_TEMP/cache"
+          printf 'namespace hello\n\npub fn greet() -> str {\n    "hello"\n}\n' > "$RUNNER_TEMP/project/main.blood"
+          cd "$RUNNER_TEMP/project"
+          /bin/bash "$GITHUB_WORKSPACE/bin/wok" --headless main.blood \
+            "+luafile $GITHUB_WORKSPACE/.github/blood-smoke.lua"
 
       - name: Lockfile matches the plugins wok adds
         run: git diff --exit-code config/nvim-pack-lock.json

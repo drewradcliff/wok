@@ -186,6 +186,27 @@ vim.lsp.config("vtsls", {
   },
 })
 
+-- Blood ships its own language server with the compiler. Highlighting works
+-- without it; don't download the whole pre-alpha toolchain from the editor.
+local blood = vim.fn.exepath("blood")
+if blood == "" then
+  local installed = vim.fs.normalize("~/.blood/bin/blood")
+  if vim.fn.executable(installed) == 1 then
+    blood = installed
+  end
+end
+if blood ~= "" then
+  vim.lsp.config("blood", {
+    cmd = { blood, "lsp" },
+    filetypes = { "blood" },
+    -- The compiler needs a Blood manifest; a Git root alone cannot
+    -- provide diagnostics or navigation.
+    root_markers = { "workspace.blood", "package.blood" },
+    workspace_required = true,
+  })
+  vim.lsp.enable("blood")
+end
+
 require("wok.servers").setup()
 
 vim.lsp.enable({
