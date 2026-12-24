@@ -43,7 +43,7 @@ jobs:
           /bin/bash "$GITHUB_WORKSPACE/bin/wok" --headless index.ts \
             "+luafile $GITHUB_WORKSPACE/.github/lsp-attach.lua"
 
-      - name: Blood highlighting works without a compiler
+      - name: Blood highlighting and folding work without a compiler
         run: |
           export XDG_CONFIG_HOME="$RUNNER_TEMP/config" XDG_DATA_HOME="$RUNNER_TEMP/data"
           export XDG_STATE_HOME="$RUNNER_TEMP/state" XDG_CACHE_HOME="$RUNNER_TEMP/cache"

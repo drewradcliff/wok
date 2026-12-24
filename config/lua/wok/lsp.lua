@@ -199,7 +199,9 @@ if blood ~= "" then
   vim.lsp.config("blood", {
     cmd = { blood, "lsp" },
     filetypes = { "blood" },
-    root_markers = { "workspace.blood", "package.blood", ".git" },
+    -- The compiler needs a Blood manifest; a Git root alone cannot
+    -- provide diagnostics or navigation.
+    root_markers = { "workspace.blood", "package.blood" },
     workspace_required = true,
   })
   vim.lsp.enable("blood")

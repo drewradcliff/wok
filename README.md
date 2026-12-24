@@ -44,7 +44,7 @@ The first time you open a supported file, syntax highlighting and managed langua
 | Swift, C, C++ | Uses Xcode tools |
 | [Blood](https://blood-lang.org/) | Built-in highlighting; LSP requires Blood |
 
-Blood is experimental. Syntax highlighting and folding download on first open of a `.blood` file, like other languages. Install the [official Blood toolchain](https://github.com/anomalyco/blood#get-started) for diagnostics, hover, definitions, and symbols in Blood projects; wok uses `blood lsp` from your PATH or `~/.blood/bin/blood`. The current server does not provide completion, rename, references, or formatting.
+Blood is experimental. Syntax highlighting and folding download on first open of a `.blood` file, like other languages. Install the [official Blood toolchain](https://github.com/anomalyco/blood#get-started) for diagnostics, hover, definitions, and symbols in projects with a `workspace.blood` or `package.blood` manifest; wok uses `blood lsp` from your PATH or `~/.blood/bin/blood`. The current server does not provide completion, rename, references, or formatting.
 
 ## Your settings
 
